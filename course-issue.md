@@ -2,7 +2,7 @@
 
 ## 1. 作品链接
 
-- **在线访问** [供地与效率](https://industrial-land-atlas-282.duskylemur256.chatgpt.site/)
+- **在线访问** [供地与效率](https://yunli-arch.github.io/industrial-land-atlas-282/)
 - **开源仓库** [industrial-land-atlas-282](https://github.com/yunli-arch/industrial-land-atlas-282)
 - **作者** 李芸（学号 202628006010001，专业 自然资源学）
 
@@ -145,4 +145,4 @@
 - [ ] 图面要素。已有年份、图例、比例尺和来源，署名待填写。
 - [x] 交互与手机。实测 390×844 竖屏、年份播放、搜索、下钻与两城联动。
 - [x] 性能与运行。边界已简化，浏览器交互测试无页面异常。
-- [ ] 公开作品与源码。公网作品已可访问，GitHub 源码入口待填写。
+- [x] 公开作品与源码。GitHub Pages 已可公开访问，源码仓库附有 README 与数据说明。
