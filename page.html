@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="基于 2007—2021 年中国 282 个样本城市的 4,230 条观测，探索工业用地价差与工业生产率的时空差异。">
+<meta property="og:title" content="供地与效率｜中国城市工业用地交互图谱">
+<meta property="og:description" content="探索 282 个城市十五年的工业用地价差、生产率和城市间相似度。">
+<title>供地与效率｜中国城市工业用地交互图谱</title>
+<style>/* INLINE_CSS */</style>
+<style>/* STORY_CSS */</style>
+<style>/* CONNECTIONS_CSS */</style>
+</head>
+<body>
+<header class="topbar"><div class="shell top-inner">
+<a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 供地与效率</a>
+<nav aria-label="页面导航"><a href="#story">滚动叙事</a><a href="#atlas">同年对照</a><a href="#change">起止变化</a><a href="#connections">相似度地图</a><a href="#city">城市轨迹</a><a href="#method">数据口径</a></nav>
+</div></header>
+<main id="top">
+<section class="story-shell shell" id="story" aria-labelledby="story-heading">
+  <div class="story-heading">
+    <div><div class="eyebrow"><span class="signal"></span> 中国城市工业用地 · 三维叙事图谱</div>
+      <h1 id="story-heading">供地<span class="title-divider">与</span>效率</h1>
+      <p>工业用地价差缩小时，城市的工业生产率也在上升吗？向下滚动，先看全国格局，再比较城市之间的变化。</p></div>
+    <div class="story-fact"><span>2007—2021</span><small>282 座城市 · 15 年观测</small></div>
+  </div>
+  <div class="story-grid">
+    <article class="story-scene panel" aria-labelledby="scene-heading">
+      <div class="scene-top"><div><h2 id="scene-heading">城市三维地图</h2><p id="scene-encoding">柱高表示工业全要素生产率</p></div>
+        <div class="scene-modes" aria-label="三维专题图层">
+          <button type="button" data-mode="tfp" aria-pressed="true">生产率</button>
+          <button type="button" data-mode="land" aria-pressed="false">供地价差</button>
+          <button type="button" data-mode="change" aria-pressed="false">双指标变化</button>
+          <button type="button" data-mode="space" aria-pressed="false">数据空间</button>
+        </div>
+      </div>
+      <div class="chapter-nav" aria-label="跳转叙事章节">
+        <button type="button" data-chapter="0" aria-current="step">起点</button>
+        <button type="button" data-chapter="1">十五年</button>
+        <button type="button" data-chapter="2">163 城</button>
+        <button type="button" data-chapter="3">苏州与深圳</button>
+        <button type="button" id="scene-follow" class="follow-button" aria-pressed="true">跟随滚动</button>
+      </div>
+      <progress class="story-progress" id="story-progress" max="1" value="0" aria-label="叙事阅读进度"></progress>
+      <div class="scene-stage">
+        <canvas id="story-map" tabindex="0" aria-label="三维地理地图。拖动或按方向键旋转，使用加减键或按钮缩放。"></canvas>
+        <div class="scene-hud"><span id="scene-year">2007</span><small id="scene-area">全国 · 282 城</small><div id="space-readout" class="space-readout" hidden></div></div>
+        <div class="scene-compass" id="scene-compass" aria-label="地图北向"><span id="scene-north">N</span><i id="scene-needle"></i></div>
+        <div class="scene-controls" aria-label="三维相机">
+          <button type="button" data-camera="in" aria-label="放大三维地图">＋</button>
+          <button type="button" data-camera="out" aria-label="缩小三维地图">−</button>
+          <button type="button" data-camera="flat" aria-label="切换俯视" aria-pressed="false">俯视</button>
+          <button type="button" data-camera="reset" aria-label="重置三维视角">复位</button>
+        </div>
+        <div class="scene-layers" aria-label="地理底图图层">
+          <button type="button" data-layer="boundary" aria-pressed="true">行政区</button>
+          <button type="button" data-layer="grid" aria-pressed="true">经纬网</button>
+          <button type="button" data-layer="history" aria-pressed="true" hidden>历年点云</button>
+          <button type="button" data-layer="trails" aria-pressed="true" hidden>城市轨迹</button>
+          <button type="button" data-layer="parallel" aria-pressed="false" hidden>平行投影</button>
+        </div>
+        <form id="space-search" class="space-search" hidden>
+          <label class="sr-only" for="space-city">查找点云中的城市</label>
+          <input type="search" id="space-city" list="city-list" placeholder="查找城市" autocomplete="off"><button type="submit">选城</button>
+        </form>
+        <span class="scene-hint">滚动叙事 · 拖动旋转 · 点击城市</span>
+      </div>
+      <div class="scene-key" id="scene-key" aria-label="三维地图图例"></div>
+      <div class="map-source" id="scene-map-source">2019 市域 · WGS84 / Albers 等积 · 底图参考 GS(2019)1822 号</div>
+      <div class="scene-time">
+        <button type="button" id="scene-play" class="scene-play" aria-label="播放三维时间轴">▶</button>
+        <div class="scene-scrub"><label class="sr-only" for="scene-slider">三维视图观测年份</label><input id="scene-slider" type="range" min="2007" max="2021" value="2007">
+          <div><span>2007</span><span>2014</span><span>2021</span></div>
+        </div>
+      </div>
+    </article>
+    <div class="story-track" id="story-track">
+      <section class="scroll-step" id="chapter-start" data-step="0" aria-labelledby="chapter-start-title">
+        <div class="story-notes panel">
+          <div class="story-step">01 / 起点 · 2007</div>
+          <h2 id="chapter-start-title">从 2007 年的东西差异读起</h2>
+          <p>2007 年，东部样本城市的工业生产率中位数为 <strong>0.935</strong>，高于西部的 <strong>0.668</strong>。同年，西部的供地价差中位数更高。</p>
+          <div class="step-evidence"><span>东部 0.393</span><span>西部 0.761</span><small>2007 年供地价差中位数</small></div>
+          <p class="story-reading-tip"><strong>怎么看</strong> 每根柱对应一座城市。先看生产率柱高，再随滚动切到供地价差，按图例辨别正负。</p>
+        </div>
+      </section>
+      <section class="scroll-step" id="chapter-years" data-step="1" aria-labelledby="chapter-years-title">
+        <div class="story-notes panel">
+          <div class="story-step">02 / 演变 · 2007—2021</div>
+          <h2 id="chapter-years-title">价差中位数下降，生产率中位数上升</h2>
+          <p>从 2007 年到 2021 年，全国样本的供地价差中位数从 <strong>0.630 降到 0.371</strong>，工业生产率中位数从 <strong>0.752 升到 0.987</strong>。两条折线保留了中间各年的波动。</p>
+          <div class="story-readings">
+            <div><small>供地价差 · 城市中位数</small><strong id="story-land"></strong><canvas id="story-land-trend" aria-label="供地价差年度中位数折线"></canvas></div>
+            <div><small>工业生产率 · 城市中位数</small><strong id="story-tfp"></strong><canvas id="story-tfp-trend" aria-label="工业生产率年度中位数折线"></canvas></div>
+          </div>
+          <p class="story-reading-tip"><strong>怎么看</strong> 切入三维数据空间后，每个点是一座城市在一年的观测。横轴是价差，竖轴是生产率，纵深是年份。亮点是当前年份，颜色区分地区。</p>
+          <a href="#atlas">查看当前年份双地图</a>
+        </div>
+      </section>
+      <section class="scroll-step" id="chapter-change" data-step="2" aria-labelledby="chapter-change-title">
+        <div class="story-notes panel">
+          <div class="story-step">03 / 分化 · 首末两年</div>
+          <h2 id="chapter-change-title">把全国趋势拆到每座城市</h2>
+          <div class="step-count"><strong>163</strong><span>座城市价差下降、生产率上升</span></div>
+          <p>把两项指标分别用 2021 年减去 2007 年，163 城落入这一组，另有 <strong>64 城</strong>的两项指标都上升。</p>
+          <p class="story-reading-tip"><strong>怎么看</strong> 俯视地图，先用颜色找变化类型，再到散点图看每座城市的变化幅度。</p>
+          <a href="#change">打开四象限散点图</a>
+        </div>
+      </section>
+      <section class="scroll-step" id="chapter-cities" data-step="3" aria-labelledby="chapter-cities-title">
+        <div class="story-notes panel">
+          <div class="story-step">04 / 聚焦 · 苏州与深圳</div>
+          <h2 id="chapter-cities-title">两座城市，两条轨迹</h2>
+          <p>从 2007 年到 2021 年，苏州的供地价差下降、工业生产率上升，深圳则呈现价差上升、生产率下降的组合。</p>
+          <div class="city-contrast"><div><strong>苏州</strong><span>价差 0.196 → 0.007</span><span>生产率 1.088 → 1.854</span></div><div><strong>深圳</strong><span>价差 0.008 → 0.697</span><span>生产率 1.411 → 1.188</span></div></div>
+          <div class="story-city" id="story-city"></div>
+          <div class="story-focus"><button type="button" data-focus-city="苏州市">聚焦苏州</button><button type="button" data-focus-city="深圳市">聚焦深圳</button></div>
+          <p class="story-reading-tip"><strong>怎么看</strong> 卡片列出首末两年的读数。打开年度折线，可以再看变化发生在哪些年份。</p>
+          <a href="#city">对照两座城市的完整轨迹</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+<div class="shell flow">
+<section class="section" id="atlas" aria-labelledby="atlas-title">
+<div class="section-head"><div><h2 id="atlas-title">同一年，两张地图</h2><p>左图看分行业供地价差，右图看工业生产率。年份和地区筛选会同时应用到两张图。</p></div><span class="section-meta" id="coverage"></span></div>
+<p class="read-guide"><strong>读图</strong> 两张图各用一套色阶，各自的分级断点跨年固定。点选城市可在两图中同时定位，并在图下查看该城读数。图头的中位数按当前地区和年份计算。</p>
+<div class="toolbar">
+<div class="year-control"><button type="button" class="play" id="play" aria-label="播放年份"><span aria-hidden="true">▶</span></button><div class="year-slide"><label for="year">观测年份 <output id="year-out" for="year">2021</output></label><input id="year" type="range" min="2007" max="2021" value="2021"><div class="endpoints"><span>2007</span><span>2021</span></div></div></div>
+<label class="field">地区<select id="region"><option value="all">全国样本</option><option value="1">东部</option><option value="2">东北</option><option value="3">中部</option><option value="4">西部</option></select></label>
+<label class="field">城市搜索<span class="search"><input id="search" type="search" list="city-list" placeholder="如 苏州、上海"><button type="button" id="find">定位</button></span><datalist id="city-list"></datalist></label>
+</div>
+<p id="search-note" class="live-note" role="status" hidden></p>
+<div class="maps">
+<article class="card map-card"><div class="card-head"><div><span class="metric land">DILS3</span><h3>工业用地价格差别化</h3></div><div class="map-reading"><span class="map-year year-label">2021</span><span id="land-median" class="map-median"></span></div></div><div class="canvas-wrap map-wrap"><canvas id="land-map" aria-label="工业用地价格差别化地图，可通过城市搜索访问各样本"></canvas><div class="map-tools" aria-label="地图缩放"><button type="button" data-zoom="in" aria-label="放大地图">+</button><button type="button" data-zoom="out" aria-label="缩小地图">−</button><button type="button" data-zoom="reset" aria-label="恢复全图">⌂</button></div></div><div class="legend" id="land-legend"></div></article>
+<article class="card map-card"><div class="card-head"><div><span class="metric productivity">ITFP</span><h3>工业全要素生产率</h3></div><div class="map-reading"><span class="map-year year-label">2021</span><span id="tfp-median" class="map-median"></span></div></div><div class="canvas-wrap map-wrap"><canvas id="tfp-map" aria-label="工业全要素生产率地图，可通过城市搜索访问各样本"></canvas><div class="map-tools" aria-label="地图缩放"><button type="button" data-zoom="in" aria-label="放大地图">+</button><button type="button" data-zoom="out" aria-label="缩小地图">−</button><button type="button" data-zoom="reset" aria-label="恢复全图">⌂</button></div></div><div class="legend" id="tfp-legend"></div></article>
+</div>
+<div class="selection" id="selection" aria-live="polite"></div>
+</section>
+<section class="section" id="change" aria-labelledby="change-title">
+<div class="section-head"><div><h2 id="change-title">两年之间，哪些城市同向变化？</h2><p>每个点是一座城市。两个指标都用结束年数值减去起始年数值。</p></div><span class="section-meta" id="change-period">2007 → 2021</span></div>
+<p class="read-guide"><strong>读图</strong> 散点向右表示价差上升，向上表示生产率上升。离零线越远，该指标的变化幅度越大。点击变化类型，在右图查看同组城市分布。</p>
+<div class="change-controls"><label class="field">起始年份<select id="start"></select></label><label class="field">结束年份<select id="end"></select></label><div class="categories" id="categories" aria-label="变化类型"></div></div>
+<div class="maps"><article class="card map-card"><div class="card-head"><div><h3>双指标变化散点</h3></div><span class="map-year" id="scatter-count"></span></div><div class="canvas-wrap scatter-wrap"><canvas id="scatter" aria-label="城市指标变化散点图，亦可使用变化类型按钮和城市搜索"></canvas></div></article><article class="card map-card"><div class="card-head"><div><h3>变化类型的空间分布</h3></div><span class="map-year" id="change-count"></span></div><div class="canvas-wrap map-wrap"><canvas id="change-map" aria-label="城市变化类型地图"></canvas><div class="map-tools" aria-label="变化地图缩放"><button type="button" data-zoom="in" aria-label="放大地图">+</button><button type="button" data-zoom="out" aria-label="缩小地图">−</button><button type="button" data-zoom="reset" aria-label="恢复全图">⌂</button></div></div></article></div>
+</section>
+<section class="section" id="connections" aria-labelledby="connections-title">
+  <div class="section-head">
+    <div><h2 id="connections-title">城市相似度地图</h2><p>选定一个年份和比较基准，查看哪些地方的指标读数最接近。</p></div>
+    <span class="section-meta">2007–2021</span>
+  </div>
+  <p class="read-guide"><strong>读图</strong> 线宽表示指标相似程度，线越粗越接近。弧线用于配对比较，不代表迁移、贸易或供地流向。点选排名条目可查看两地数值。</p>
+  <div class="connections-panel">
+    <div class="connections-toolbar">
+      <div class="connections-timeline">
+        <button type="button" id="connections-play" aria-label="播放连线年份">▶</button>
+        <label for="connections-year">观测年份 <output id="connections-year-value">2007</output></label>
+        <input id="connections-year" type="range" min="2007" max="2021" value="2007">
+        <div class="connections-years"><span>2007</span><span>2014</span><span>2021</span></div>
+      </div>
+      <label>空间层级<select id="connections-level"><option value="province">省级区域</option><option value="city">样本城市</option></select></label>
+      <label>比较基准<select id="connections-anchor"></select></label>
+      <label>比较指标<select id="connections-metric"><option value="both">两项指标</option><option value="0">供地价差</option><option value="1">工业生产率</option></select></label>
+      <label>显示连线<select id="connections-limit"><option value="5">前 5</option><option value="10" selected>前 10</option><option value="20">前 20</option><option value="all">全部</option></select></label>
+    </div>
+    <div class="connections-grid">
+      <div class="connections-map">
+        <canvas id="connections-canvas" aria-label="相似度连线地图。可通过比较基准下拉框及相似对象列表操作。"></canvas>
+        <span class="map-scale connections-scale"></span>
+        <div class="connections-maptools" aria-label="地图缩放"><button type="button" data-connection-view="in" aria-label="放大连线地图">+</button><button type="button" data-connection-view="out" aria-label="缩小连线地图">−</button><button type="button" data-connection-view="reset" aria-label="恢复连线全图">复位</button></div>
+        <div class="connections-key" id="connections-key"></div>
+        <p class="connections-credit">2019 市域 · Albers 等积 · 底图参考 GS(2019)1822 号</p>
+      </div>
+      <aside class="connections-inspector">
+        <div class="connections-inspector-head"><h3 id="connections-focus"></h3><button type="button" id="connections-drill">查看省内城市</button></div>
+        <form id="connection-search-form" class="connection-search-form" hidden>
+          <label for="connection-search">搜索比较城市</label>
+          <div><input id="connection-search" type="search" list="city-list" placeholder="如 上海、苏州" required><button type="submit">定位</button></div>
+        </form>
+        <p id="connections-coverage" class="connections-secondary"></p>
+        <div class="connections-pair" id="connections-pair"></div>
+        <h4>相似对象</h4>
+        <ol class="connections-ranks" id="connections-ranks"></ol>
+        <button type="button" id="connections-compare" hidden>查看两城年度轨迹</button>
+      </aside>
+    </div>
+  </div>
+  <details class="connections-method"><summary>读图与计算方法</summary><p>连线表示同一年样本的指标相似度，双向等价。以 2007—2021 年全部城市观测的标准差为固定尺度，将两地指标差标准化。两项指标模式取欧氏距离，单项模式取标准化绝对差。距离越小越接近，线越粗。省级数值采用当年省内样本城市中位数，点的位置取区域或市域的代表位置。</p><p>交互参考 <a href="https://www.socsc.hku.hk/rhps/global-migration/" target="_blank" rel="noopener">香港大学全球年度迁移数据探索器</a>。</p></details>
+</section>
+<section class="section" id="city" aria-labelledby="city-title">
+<div class="section-head"><div><h2 id="city-title">城市的十五年轨迹</h2><p>两图共用年份轴，纵轴各用对应指标的数值。同一城市在两图中使用相同的线色。</p></div><span class="section-meta">2007–2021</span></div>
+<div class="trend-controls"><label class="field">选中城市<select id="primary"></select></label><label class="field">对照城市<select id="compare"></select></label><div id="line-legend" class="legend"></div></div>
+<div class="maps"><article class="card"><div class="card-head"><div><span class="metric land">DILS3</span><h3>工业用地价格差别化</h3></div></div><div class="canvas-wrap trend-wrap"><canvas id="land-line" aria-label="城市工业用地价格差别化趋势"></canvas></div></article><article class="card"><div class="card-head"><div><span class="metric productivity">ITFP</span><h3>工业全要素生产率</h3></div></div><div class="canvas-wrap trend-wrap"><canvas id="tfp-line" aria-label="城市工业全要素生产率趋势"></canvas></div></article></div>
+<details id="trend-table" class="card data-table"><summary>查看全部年度数值</summary><div class="table-scroll"></div></details>
+</section>
+<section class="method section" id="method" aria-labelledby="method-title"><div class="section-head"><div><h2 id="method-title">数据与地图口径</h2></div></div><div class="method-grid">
+<div><h3>两个指标怎么理解</h3><p><strong>供地价差（DILS3）</strong> 描述三类行业间工业用地成交价的差别，经城市经济发展水平调整，沿用论文原值。<br><strong>工业生产率（ITFP）</strong> 衡量工业投入转化为产出的效率，为随机前沿分析得到的无量纲指数。</p></div>
+<div><h3>样本与分级</h3><p>数据来自论文配套面板，覆盖 2007—2021 年 282 个样本城市，共 4,230 条观测。供地价差分六级，负值和零单列。生产率从低到高分五级。两图各自的色阶跨年固定，区域中位数对样本城市等权计算。</p></div>
+<div><h3>底图与比例</h3><p id="geo-note"></p><p>二维图标注投影平面参考尺度。三维柱位于市域代表位置，柱高编码指标。南海附图另用比例。</p></div>
+</div><p class="read-guide"><strong>解读范围</strong> 图谱展示样本内的分布、变化和相似度。两个指标同步变化只能说明变化同时发生。政策效应请参看原论文的识别方法和结果。</p><p class="references"><a href="https://www.mdpi.com/2073-445X/14/12/2435" target="_blank" rel="noopener">Wang 等，Land 2025，14(12)，2435</a><a href="https://bzdt.ch.mnr.gov.cn/" target="_blank" rel="noopener">自然资源部标准地图服务</a><a href="https://github.com/Jianghao/ucasmap/blob/gh-pages/docs/checklist-10.md" target="_blank" rel="noopener">课程制图自查清单</a><span id="geo-source"></span></p></section>
+</div></main>
+<footer><div class="shell">供地与效率 <span>中国城市工业用地交互图谱 · 2007–2021</span></div></footer>
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<script>/* INLINE_DATA */</script>
+<script>/* INLINE_JS */</script>
+<script>/* SPACE_JS */</script>
+<script>/* STORY_JS */</script>
+<script>/* CONNECTIONS_JS */</script>
+</body></html>

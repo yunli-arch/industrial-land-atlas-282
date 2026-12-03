@@ -1,0 +1,5 @@
+[
+  {"name":"台北","lon":121.5556,"lat":25.0872,"source":"https://www-ws.gov.taipei/Download.ashx?icon=.pdf&n=OTExMzE2MTQ1ODcxLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvMzA1L3JlbGZpbGUvMTE0ODcvMzM3NTQ4LzkxMTMxNjE0NTg3MS5wZGY%3D#page=5"},
+  {"name":"钓鱼岛","lon":123.473333,"lat":25.743333,"source":"https://www.fmprc.gov.cn/diaoyudao/chn/dydjj/201509/t20150909_8520987.htm"},
+  {"name":"赤尾屿","lon":124.558333,"lat":25.921667,"source":"https://www.fmprc.gov.cn/diaoyudao/chn/dydjj/201509/t20150910_8520974.htm"}
+]
